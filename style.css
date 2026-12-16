@@ -15,19 +15,118 @@ button {
 
 .board {
     display: grid;
-    grid-template-columns: repeat(3, 100px);
+    grid-template-columns: repeat(3, 140px);
     align-content: center;
     justify-content: center;
-    gap: 2px;
-    margin-top: 400px;
+    align-items: center;
+    gap: 10px;
+    background-color: aliceblue;
+    border-radius: 12px 0 0 12px;
+    width: fit-content;
+    margin-inline: auto;
+
 }
 
 .cell {
-    width: 100px;
-    height: 100px;
+    width: 140px;
+    height: 140px;
     padding: 10px;
-    font-size: 40px;
-    background-color: #8499B1;
+    font-size: 60px;
+    background-color: #151515;
     border-radius: 10px;
     border: none;
+    color: white;
+    transition: 0.4s ease;
+}
+
+.cell::before {
+    content: attr(data-mark);
+    display: inline-block;
+}
+
+.cell[data-mark]::before {
+    animation: appear 0.4s ease;
+}
+
+.score {
+    margin-top: 200px;
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    text-align: center;
+    justify-content: center;
+    color: white;
+    gap: 20px;
+    margin-bottom: 50px;
+    font-size: 20px;
+}
+
+.score .main {
+    font-size: 30px;
+}
+
+.restart {
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+}
+
+#reset {
+    background-color: #151515;
+    border: none;
+    color: white;
+    font-size: 50px;
+}
+
+#reset:hover {
+    border: none;
+    color: white;
+    transform: translateY(-8px);
+    transition: 0.3s;
+}
+
+.first {
+    border-radius: 0 0 12px 0;
+}
+
+.second {
+    border-radius: 0 0 12px 12px;
+}
+
+.third {
+    border-radius: 0 0 0 12px;
+}
+
+.fourth {
+    border-radius: 0 12px 12px 0;
+}
+
+.fifth {
+    border-radius: 12px;
+}
+
+.sixth {
+    border-radius: 12px 0 0 12px;
+}
+
+.seventh {
+    border-radius: 0 12px 0 0;
+}
+
+.eighth {
+    border-radius: 12px 12px 0 0;
+}
+
+.ninth {
+    border-radius: 12px 0 0 0;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
